@@ -1,0 +1,11 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# Endet der KMS-Server unerwartet, wird der Container gestoppt, damit der
+# Fehler in Home Assistant sichtbar ist und der Watchdog greifen kann.
+if [[ "$1" -eq 256 && "$2" -eq 15 ]]; then
+    exit 0
+fi
+
+bashio::log.error "KMS-Server beendet (Code $1, Signal $2)"
+echo 1 > /run/s6-linux-init-container-results/exitcode
+exec /run/s6/basedir/bin/halt

@@ -1,0 +1,15 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+set -e
+
+export PYKMS_SQLITE_DB_PATH=/data/db/pykms_database.db
+export PYKMS_LICENSE_PATH=/opt/py-kms/LICENSE
+export PYKMS_VERSION_PATH=/opt/py-kms/VERSION
+
+bashio::log.info "Starte Weboberfläche"
+cd /opt/py-kms
+exec s6-setuidgid pykms gunicorn \
+    --bind 0.0.0.0:8099 \
+    --threads 4 \
+    --log-level warning \
+    ingress_app:app

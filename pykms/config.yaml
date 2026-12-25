@@ -1,0 +1,32 @@
+name: py-kms
+version: "1.0.0"
+slug: pykms
+description: KMS-Server (py-kms) mit Weboberfläche
+url: https://github.com/Py-KMS-Organization/py-kms
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+ports:
+  1688/tcp: 1688
+ingress: true
+panel_icon: mdi:key-chain
+panel_title: py-kms
+# SQLite-Datei nur im gestoppten Zustand sichern
+backup: cold
+options:
+  lcid: 1033
+  client_count: 26
+  activation_interval: 120
+  renewal_interval: 10080
+  hwid: RANDOM
+  log_level: INFO
+schema:
+  epid: str?
+  lcid: int(1,)
+  client_count: int(1,)
+  activation_interval: int(1,)
+  renewal_interval: int(1,)
+  hwid: match(^(RANDOM|[0-9A-Fa-f]{16})$)
+  log_level: list(DEBUG|MININFO|INFO|WARNING|ERROR|CRITICAL)

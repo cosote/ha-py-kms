@@ -1,0 +1,24 @@
+configuration:
+  epid:
+    name: ePID
+    description: Feste ePID des Servers. Leer lassen, um sie zufällig zu erzeugen.
+  lcid:
+    name: LCID
+    description: Sprachkennung für zufällig erzeugte ePIDs, z. B. 1031 für Deutsch oder 1033 für Englisch.
+  client_count:
+    name: Client-Anzahl
+    description: Anzahl der Clients, die der Server meldet. Windows-Clients erwarten mindestens 25, Windows Server und Office mindestens 5.
+  activation_interval:
+    name: Aktivierungsintervall (Minuten)
+    description: Abstand, in dem nicht aktivierte Clients es erneut versuchen.
+  renewal_interval:
+    name: Erneuerungsintervall (Minuten)
+    description: Abstand, in dem aktivierte Clients ihre Aktivierung erneuern.
+  hwid:
+    name: HWID
+    description: Hardware-ID aus 16 Hex-Zeichen. RANDOM erzeugt bei jedem Start eine neue.
+  log_level:
+    name: Protokollstufe
+    description: Wie ausführlich der KMS-Server protokolliert.
+network:
+  1688/tcp: KMS-Server
